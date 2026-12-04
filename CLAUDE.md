@@ -22,6 +22,11 @@ triggers a bonus wheel.
 - Meant to run on the LAN (Mac or Pi backend, Pi kiosk for the TV), not in the cloud. A Heroku app `eteam-slots`
   exists with 0 dynos, and no git remote points at it.
 
+## Keeping this file current
+When a change alters anything this file states (commands, hosting or deploy steps, env vars, integrations, webhook
+paths or data contracts, scheduled jobs) or fixes a Known issue, update this file (or the nested CLAUDE.md for that
+folder) in the same commit. Env vars go in by name only. Network addresses go in the git-ignored `CLAUDE.local.md`.
+
 ## Known issues (not fixed yet)
 - CI runs `bin/brakeman` and `bin/rubocop`, but neither gem is in the Gemfile, so CI fails. The Dockerfile runs
   `bin/thrust`, which isn't installed either.
