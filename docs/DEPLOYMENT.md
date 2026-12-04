@@ -139,6 +139,9 @@ sudo systemctl restart nginx
 
 ### Option 2: Cloud Deployment (Heroku)
 
+> **Not how it actually ran.** The Nov 2025 event ran on the LAN (Option 1). A Heroku app named `eteam-slots`
+> exists with 0 dynos; `slot-machine-api` below is only an example name. No git remote points at Heroku.
+
 #### Backend Deployment
 
 1. **Create Heroku App**

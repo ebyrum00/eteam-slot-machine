@@ -18,7 +18,7 @@ This application provides an interactive slot machine experience with two distin
 - **Testing**: RSpec (43 passing tests)
 
 ### Frontend
-- **Framework**: React 18 + TypeScript + Vite
+- **Framework**: React 19 + TypeScript + Vite
 - **Styling**: Tailwind CSS
 - **Animations**: Framer Motion
 - **State Management**: Zustand
@@ -195,7 +195,8 @@ See [docs/TESTING_RESULTS.md](docs/TESTING_RESULTS.md) for comprehensive manual 
 
 ## Simulating Button Press
 
-Since the physical button isn't implemented yet, use one of these methods:
+The physical button is a Raspberry Pi GPIO daemon (`scripts/gpio_daemon_gpiod.py`; setup in
+`docs/RASPBERRY_PI_SETUP.md`, debugging in `BUTTON_TROUBLESHOOTING.md`). Without the hardware, use one of these methods:
 
 ### Method 1: API Call
 ```bash
@@ -322,14 +323,15 @@ VITE_WS_URL=ws://your-backend-url/cable
 ## Known Issues
 
 1. **TypeScript Build Warnings**: Pre-existing type configuration issues. Application functions correctly in development mode.
-2. **Physical Button**: Not yet implemented - use API simulation methods above.
-3. **Bonus Wheel**: Placeholder - "coming soon" when triggered.
+2. **Button daemon backend URL**: `scripts/gpio_daemon_gpiod.py` hard-codes a LAN IP for the backend. Update it for each venue.
+3. **Bonus Wheel**: the TV plays it (`display-tv/BonusWheel.tsx`), but the iPad results screen still shows a "coming soon" alert.
+4. **CI**: the workflow runs `bin/brakeman` and `bin/rubocop`, but neither gem is in the Gemfile.
 
 ## Future Enhancements
 
-- [ ] Physical button integration with Raspberry Pi
-- [ ] Bonus wheel implementation
-- [ ] Sound effects and background music
+- [x] Physical button integration with Raspberry Pi
+- [x] Bonus wheel on the TV (iPad side still a placeholder)
+- [x] Sound effects and background music
 - [ ] Player photo capture
 - [ ] Email/SMS notification of results
 - [ ] Historical statistics and analytics

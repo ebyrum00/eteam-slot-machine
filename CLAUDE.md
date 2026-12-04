@@ -26,5 +26,5 @@ triggers a bonus wheel.
 - CI runs `bin/brakeman` and `bin/rubocop`, but neither gem is in the Gemfile, so CI fails. The Dockerfile runs
   `bin/thrust`, which isn't installed either.
 - `scripts/gpio_daemon_gpiod.py` hard-codes the dev Mac's LAN IP for the backend. Update it for the venue.
-- README says React 18 and that the button "isn't implemented yet"; both are wrong. `docs/DEPLOYMENT.md` describes a
-  Heroku app `slot-machine-api` that doesn't exist. `docs/plans/` and `TESTING_RESULTS.md` are historical.
+- The iPad results screen still shows a "Bonus wheel coming soon!" alert; the TV has the real `BonusWheel`.
+- `docs/plans/` and `TESTING_RESULTS.md` are historical.
